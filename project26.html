@@ -1,0 +1,62 @@
+<html>
+    <head>
+        <style>
+            body {
+                background-color: lightblue;
+            }
+            h1 {
+                color: rgb(0, 121, 219);
+                text-align: center;
+            }
+            * {
+                font-family: Arial, sans-serif;
+                text-align: center;
+                
+            }
+            p{
+                font-size: 20px;
+                color: rgb(21, 105, 230)
+            }
+            button {
+                background-color: rgb(0, 121, 219);
+                color: white;
+                padding: 10px 20px;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 16px;
+                margin: 5px;
+            }
+        
+        </style>
+    </head>
+    <body>
+        <h1>Array Methods: Map and Sort</h1>
+        <p>Click the button to see the results of multiplying each number in the array by 4 using the map method. Use the Ascending and Descending buttons to sort the array.</p>
+        <p>Original Array: [23, 45, 67, 89, 12, 34, 56, 78, 90]</p>
+        <p id="results"></p>
+        <button onclick="multiplyBy4()">muitiply by 4</button>
+        <button onclick="ascending()">Ascending</button>
+        <button onclick="descending()">Descending</button>  
+        <script>
+            var numbers=[23,45,67,89,12,34,56,78,90];
+            function multiplyBy4(num) { 
+            return num * 4;
+            }
+            var newNumbers = numbers.map(multiplyBy4);
+            document.getElementById("results").innerHTML = newNumbers;
+              var numbers=[92,180,268,356,48,136,224,312,360];
+            function ascending() {
+                var asc=numbers.sort(function(a, b){return a-b});
+                document.getElementById("results").innerHTML = asc;
+            }   
+            function descending() {
+                var desc=numbers.sort(function(a, b){return b-a});
+                document.getElementById("results").innerHTML = desc;
+            }
+
+            
+        </script>
+        
+    </body>
+</html>
